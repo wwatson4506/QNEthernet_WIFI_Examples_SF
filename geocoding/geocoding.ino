@@ -13,10 +13,10 @@ using namespace qindesign::network;
 
 // Set these here or with build flags, for example: -DWIFI_SSID=\"mySSID\"
 #ifndef WIFI_SSID
-#define WIFI_SSID "wswn_eero"
+#define WIFI_SSID "yourSSID"
 #endif
 #ifndef WIFI_PASSPHRASE
-#define WIFI_PASSPHRASE "Mirada4506#"  // Empty for an open network
+#define WIFI_PASSPHRASE "yourPassphrase"  // Empty for an open network
 #endif
 
 // NOTE: If using the Dogbone06 CYW4343W card change "#define WIFI_DEVICE CYW43439"
