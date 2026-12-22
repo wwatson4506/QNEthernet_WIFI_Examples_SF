@@ -53,12 +53,11 @@ using namespace qindesign::network;
 //  Configuration
 // --------------------------------------------------------------------------
 
-// Set these here or with build flags, for example: -DWIFI_SSID=\"mySSID\"
 #ifndef WIFI_SSID
-#define WIFI_SSID "wswn_eero"
+#define WIFI_SSID "yourSSID"
 #endif
 #ifndef WIFI_PASSPHRASE
-#define WIFI_PASSPHRASE "Mirada4506#"  // Empty for an open network
+#define WIFI_PASSPHRASE "yourPassphrase"  // Empty for an open network
 #endif
 
 constexpr uint32_t kDHCPTimeout = 15000;  // 15 seconds
