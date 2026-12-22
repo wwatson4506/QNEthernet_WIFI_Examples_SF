@@ -43,6 +43,7 @@ using namespace qindesign::network;
 //  Configuration
 // --------------------------------------------------------------------------
 
+// Set these here or with build flags, for example: -DWIFI_SSID=\"mySSID\"
 #ifndef WIFI_SSID
 #define WIFI_SSID "yourSSID"
 #endif
