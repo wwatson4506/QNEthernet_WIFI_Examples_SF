@@ -16,7 +16,7 @@
 
 using namespace qindesign::network;
 
-#if !defined(QNETHERNET_INTERNAL_WIFI_DRIVER_OPS)
+#if !defined(QN_INTERNAL_WIFI_DRIVER_OPS)
 #error "Define ARDUINO_TEENSY41_CYW4343W=1 to compile in WiFi"
 #endif
 
@@ -44,7 +44,7 @@ constexpr int kMessageSize = 10;  // Pretend the protocol specifies 10 bytes
 
 // Keeps track of state for a single client.
 struct ClientState {
-  ClientState(EthernetClient client)
+  ClientState(WiFiClient client)
       : client(std::move(client)) {}
 
   WiFiClient client;
@@ -93,7 +93,7 @@ void setup() {
 
   // Unlike the Arduino API (which you can still use), QNEthernet uses
   // the Teensy's internal MAC address by default, so we can retrieve
-  // it here. WIFI requires starting Ethernet first before retrieving
+  // it here. WIFI requires starting WiFi first before retrieving
   // the MAC address.
   uint8_t mac[6];
   WiFi.macAddress(mac);  // This is informative; it retrieves, not sets
