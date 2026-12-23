@@ -53,7 +53,7 @@ constexpr uint32_t kDHCPTimeout = 15000;  // 15 seconds
 #include <SPI.h>
 
 
-// assign a MAC address for the Ethernet controller.
+// assign a MAC address for the WiFI controller.
 // fill in your address here:
 //byte mac[] = {
 //  0xDE, 0xAD, 0xBE, 0xEF, 0xFE, 0xED
@@ -62,10 +62,10 @@ constexpr uint32_t kDHCPTimeout = 15000;  // 15 seconds
 IPAddress ip(192, 168, 0, 20);
 
 
-// Initialize the Ethernet server library
+// Initialize the WiFi server library
 // with the IP address and port you want to use
 // (port 80 is default for HTTP):
-EthernetServer server(80);
+WiFiServer server(80);
 
 
 //Sensor's memory register addresses:
@@ -145,7 +145,7 @@ void loop() {
     }
   }
 
-  // listen for incoming Ethernet connections:
+  // listen for incoming WiFi connections:
   listenForWiFiClients();
 }
 
