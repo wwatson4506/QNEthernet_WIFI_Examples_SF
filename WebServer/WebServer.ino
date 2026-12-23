@@ -2,19 +2,17 @@
   Web Server
 
  A simple web server that shows the value of the analog input pins.
- using an Arduino Wiznet Ethernet shield.
-
- Circuit:
- * Ethernet shield attached to pins 10, 11, 12, 13
- * Analog inputs attached to pins A0 through A5 (optional)
+ using the SparkFun WiFi shield.
 
  created 18 Dec 2009
  by David A. Mellis
  modified 9 Apr 2012
  by Tom Igoe
  modified 02 Sept 2015
+ by Warren Watsom
+ modified 22 DEC 2026
  by Arturo Guadalupi
- 
+
  */
 
 // C++ includes
@@ -62,7 +60,7 @@ void setup() {
     // Wait for Serial
   }
 
-  printf("Starting Ethernet with DHCP...\r\n");
+  printf("Starting WiFi with DHCP...\r\n");
   printf("Please Wait...\n");
   if (!WiFi.begin(WIFI_SSID, WIFI_PASSPHRASE)) {
     printf("begin() failed: errno=%d\r\n", errno);
