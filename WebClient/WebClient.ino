@@ -2,10 +2,10 @@
   Web client
 
  This sketch connects to a website (http://www.google.com)
- using an Arduino Wiznet Ethernet shield.
+ using an Arduino Wiznet WiFi shield.
 
  Circuit:
- * Ethernet shield attached to pins 10, 11, 12, 13
+ * WiFi shield attached to pins 10, 11, 12, 13
 
  created 18 Dec 2009
  by David A. Mellis
@@ -50,7 +50,7 @@ char server[] = "www.google.com";    // name address for Google (using DNS)
 IPAddress ip(192, 168, 4, 26);
 IPAddress myDns(192, 168, 4, 1);
 
-// Initialize the Ethernet client library
+// Initialize the WiFi client library
 // with the IP address and port of the server
 // that you want to connect to (port 80 is default for HTTP):
 WiFiClient client;
@@ -90,7 +90,7 @@ void setup() {
   printf("    Gateway     = %u.%u.%u.%u\r\n", ip[0], ip[1], ip[2], ip[3]);
   ip = WiFi.dnsServerIP();
   printf("    DNS         = %u.%u.%u.%u\r\n", ip[0], ip[1], ip[2], ip[3]);
-  // give the Ethernet shield a second to initialize:
+  // give the WiFi shield a second to initialize:
   delay(1000);
   Serial.print("connecting to ");
   Serial.print(server);
