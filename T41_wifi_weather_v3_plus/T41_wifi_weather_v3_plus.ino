@@ -48,7 +48,7 @@ const char *geocoding_api_server = "geocoding-api.open-meteo.com";
 const int port = 80;
 constexpr uint32_t kDHCPTimeout = 15000;
 
-EthernetClient client;
+WiFiClient client;
 // Allocated document capacity for hourly data arrays
 JsonDocument doc;
 
