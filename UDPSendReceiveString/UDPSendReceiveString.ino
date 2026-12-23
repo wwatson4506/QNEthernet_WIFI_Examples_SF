@@ -45,7 +45,7 @@ unsigned int localPort = 8888;      // local port to listen on
 char packetBuffer[UDP_TX_PACKET_MAX_SIZE];  // buffer to hold incoming packet,
 char ReplyBuffer[] = "acknowledged;\n";        // a string to send back
 
-// An EthernetUDP instance to let us send and receive packets over UDP
+// An WiFiUDP instance to let us send and receive packets over UDP
 WiFiUDP Udp;
 
 void setup() {
