@@ -28,7 +28,7 @@
 //
 // Other references:
 // * Dan Drown's iPerf experiments (June 25, 2020):
-//   [Teensy 4.1 ethernet](https://blog.dan.drown.org/teensy-4-1-ethernet/)
+//   [Teensy 4.1 WiFi](https://blog.dan.drown.org/teensy-4-1-WiFi/)
 //
 // This file is part of the QNEthernet library.
 
@@ -228,14 +228,14 @@ void setup() {
 
 /*
   // Listen for link changes
-  Ethernet.onLinkState([](bool state) {
+  WiFi.onLinkState([](bool state) {
     if (state) {
-      const LinkInfo li = Ethernet.linkInfo();
-      printf("[Ethernet] Link ON, %d Mbps, %s duplex\r\n",
+      const LinkInfo li = WiFi.linkInfo(); // ***************** Fails!!, WiFi,linkInfo() not found ***************
+      printf("[WiFi] Link ON, %d Mbps, %s duplex\r\n",
              li.speed,
              li.fullNotHalfDuplex ? "Full" : "Half");
     } else {
-      printf("[Ethernet] Link OFF\r\n");
+      printf("[WiFi] Link OFF\r\n");
     }
 
     // Notify everyone
@@ -251,7 +251,7 @@ void setup() {
       IPAddress gw = WiFi.gatewayIP();
       IPAddress dns = WiFi.dnsServerIP();
 
-      printf("[Ethernet] Address changed:\r\n"
+      printf("[WiFi] Address changed:\r\n"
              "    Local IP = %u.%u.%u.%u\r\n"
              "    Subnet   = %u.%u.%u.%u\r\n"
              "    Gateway  = %u.%u.%u.%u\r\n"
@@ -261,7 +261,7 @@ void setup() {
              gw[0], gw[1], gw[2], gw[3],
              dns[0], dns[1], dns[2], dns[3]);
     } else {
-      printf("[Ethernet] Address changed: No IP address\r\n");
+      printf("[WiFi] Address changed: No IP address\r\n");
     }
 
     // Tell interested parties the network state, for example, servers,
@@ -270,18 +270,18 @@ void setup() {
     networkChanged = true;
   });
 
-  // Start Ethernet
+  // Start WiFi
   bool success = false;
   if (kStaticIP == INADDR_NONE) {
     printf("Starting WiFi with DHCP...\r\n");
     printf("Please Wait...\n");
     success = WiFi.begin(WIFI_SSID, WIFI_PASSPHRASE);
   } else {
-    printf("Starting Ethernet with a static IP...\r\n");
+    printf("Starting WiFi with a static IP...\r\n");
     success = WiFi.begin(kStaticIP, kSubnet, kGateway);
   }
   if (!success) {
-    printf("Failed to start Ethernet\r\n");
+    printf("Failed to start WiFi\r\n");
     return;
   }
   uint8_t mac[6];
