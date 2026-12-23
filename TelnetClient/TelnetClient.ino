@@ -84,7 +84,7 @@ void setup() {
   ip = WiFi.dnsServerIP();
   printf("    DNS         = %u.%u.%u.%u\r\n", ip[0], ip[1], ip[2], ip[3]);
 
-  // give the Ethernet shield a second to initialize:
+  // give the WiFi shield a second to initialize:
   delay(1000);
   Serial.println("connecting...");
 
