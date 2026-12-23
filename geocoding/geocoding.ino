@@ -38,7 +38,7 @@ void setup() {
     ;
 
   printf("%cGeo Coding example\n\n",12);
-  // Initialize Ethernet (DHCP)
+  // Initialize WiFi (DHCP)
   if (!WiFi.begin(WIFI_SSID, WIFI_PASSPHRASE)) {
     printf("begin() failed: errno=%d\r\n", errno);
     return;
