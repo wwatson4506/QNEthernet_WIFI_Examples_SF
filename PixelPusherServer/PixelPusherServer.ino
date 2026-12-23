@@ -15,13 +15,13 @@
 // For best operation, choose the number of pixels per strip such that
 // the size of one strip doesn't exceed the maximum non-fragmented UDP
 // packet size. For IPv4, this is often 1500-20-8=1472 bytes, where
-// 1500 is a common Ethernet MTU (maximum transmission unit), 20 is
+// 1500 is a common WiFi MTU (maximum transmission unit), 20 is
 // the IPv4 header size, and 8 is the UDP header size.
 //
 // Notes:
 // * Bytes for each strip: 1 + pixelsPerStrip*3
 // * Each packet can hold multiple strips.
-// * In this library, the MTU is returned by `Ethernet.mtu()`.
+// * In this library, the MTU is returned by `WiFi.mtu()`.
 //
 // This file is part of the QNEthernet library.
 
@@ -98,7 +98,7 @@ void setup() {
 
   // Listen for link changes
   WiFi.onLinkState([](bool state) {
-    printf("[Ethernet] Link %s\r\n", state ? "ON" : "OFF");
+    printf("[WiFi] Link %s\r\n", state ? "ON" : "OFF");
     networkChanged(WiFi.localIP() != INADDR_NONE, state);
   });
 
@@ -112,7 +112,7 @@ void setup() {
       IPAddress gw = WiFi.gatewayIP();
       IPAddress dns = WiFi.dnsServerIP();
 
-      printf("[Ethernet] Address changed:\r\n"
+      printf("[WiFi] Address changed:\r\n"
              "    Local IP     = %u.%u.%u.%u\r\n"
              "    Subnet       = %u.%u.%u.%u\r\n"
              "    Broadcast IP = %u.%u.%u.%u\r\n"
@@ -124,7 +124,7 @@ void setup() {
              gw[0], gw[1], gw[2], gw[3],
              dns[0], dns[1], dns[2], dns[3]);
     } else {
-      printf("[Ethernet] Address changed: No IP address\r\n");
+      printf("[WiFi] Address changed: No IP address\r\n");
     }
 
     // Tell interested parties the network state, for example, servers,
