@@ -67,7 +67,7 @@ constexpr uint16_t kPort = 443;   // HTTPS generally uses port 443
 
 namespace {  // Internal linkage section
 
-EthernetClient client;
+WiFiClient client;
 
 bool disconnectedPrintLatch = false;  // Print "disconnected" only once
 size_t dataCount = 0;
