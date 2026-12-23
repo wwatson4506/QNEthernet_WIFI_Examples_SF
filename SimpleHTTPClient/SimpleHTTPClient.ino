@@ -51,7 +51,7 @@ namespace {  // Internal linkage section
 States state = States::kStart;
 
 // The network client
-EthernetClient client;
+WiFiClient client;
 
 // Program state
 bool gotIP = false;  // Watch for when we get an IP
@@ -85,9 +85,9 @@ void setup() {
   // Watch for link changes
   WiFi.onLinkState([](bool state) {
     if (state) {
-      Serial.println("[Ethernet] Link ON");
+      Serial.println("[WiFi] Link ON");
     } else {
-      Serial.println("[Ethernet] Link OFF");
+      Serial.println("[WiFi] Link OFF");
     }
   });
 
@@ -98,11 +98,11 @@ void setup() {
     bool hasIP = (ip != INADDR_NONE);
     if (hasIP) {
       gotIP = true;
-      Serial.printf("[Ethernet] Address changed: IP = %u.%u.%u.%u",
+      Serial.printf("[WiFi] Address changed: IP = %u.%u.%u.%u",
                     ip[0], ip[1], ip[2], ip[3]);
       Serial.println();
     } else {
-      Serial.println("[Ethernet] Address changed: No IP");
+      Serial.println("[WiFi] Address changed: No IP");
     }
   });
 
