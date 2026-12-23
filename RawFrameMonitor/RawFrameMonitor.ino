@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: (c) 2022-2026 Shawn Silverman <shawn@pobox.com>
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-// RawFrameMonitor prints all unknown raw Ethernet frames. Known frame
+// RawFrameMonitor prints all unknown raw WiFi frames. Known frame
 // types won't be printed if the associated features are enabled and
 // there's a handler for them. These may include:
 // 1. IPv4 (0x0800)
@@ -11,13 +11,13 @@
 // In order to receive frames not addressed to the device's MAC
 // address or to a subscribed multicast address, the destination
 // address must be tagged as "allowed" by calling
-// `Ethernet.setMACAddressAllowed(mac, flag)`. Alternatively, enable
+// `WiFi.setMACAddressAllowed(mac, flag)`. Alternatively, enable
 // promiscuous mode by defining the `QNETHERNET_ENABLE_PROMISCUOUS_MODE`
 // macro to `1`.
 //
 // In order to use this example, ensure that raw frame support is
 // enabled. It is enabled or disabled by setting the
-// `QNETHERNET_ENABLE_RAW_FRAME_SUPPORT` macro to `1` or `0`,
+// `QN_ENABLE_RAW_FRAME_SUPPORT` macro to `1` or `0`,
 // respectively. It can be defined externally or in the
 // _qnethernet_opts.h_ file. The default is not enabled.
 //
@@ -63,7 +63,7 @@ namespace {  // Internal linkage section
 // We can access the frame's internal data buffer directly,
 // so we don't need the following:
 // // Buffer for reading frames.
-// uint8_t buf[EthernetFrame.maxFrameLen()];
+// uint8_t buf[WiFiFrame.maxFrameLen()];
 
 // Tracks the received frame count.
 int frameCount = 0;
@@ -78,10 +78,10 @@ void setup() {
   }
   printf("Starting...\r\n");
 
-  // Add listeners before starting Ethernet
+  // Add listeners before starting WiFi
 
   WiFi.onLinkState([](bool state) {
-    printf("[Ethernet] Link %s\r\n", state ? "ON" : "OFF");
+    printf("[WiFi] Link %s\r\n", state ? "ON" : "OFF");
   });
 
   WiFi.onAddressChanged([]() {
@@ -93,7 +93,7 @@ void setup() {
       IPAddress gw = WiFi.gatewayIP();
       IPAddress dns = WiFi.dnsServerIP();
 
-      printf("[Ethernet] Address changed:\r\n"
+      printf("[WiFi] Address changed:\r\n"
              "    Local IP     = %u.%u.%u.%u\r\n"
              "    Subnet       = %u.%u.%u.%u\r\n"
              "    Broadcast IP = %u.%u.%u.%u\r\n"
@@ -109,7 +109,7 @@ void setup() {
     }
   });
 
-  // Initialize Ethernet
+  // Initialize WiFi
   // Optionally turn DHCP off by uncommenting the following line:
   // WiFi.setDHCPEnabled(false);
   printf("Starting WiFi%s...\r\n",
@@ -130,7 +130,7 @@ void setup() {
 
 // Main program loop.
 void loop() {
-  int size = EthernetFrame.parseFrame();
+  int size = WiFiFrame.parseFrame();
   if (size <= 0) {
     return;
   }
@@ -138,9 +138,9 @@ void loop() {
   ++frameCount;
 
   // Access the frame's data directly instead of using read()
-  // size = EthernetFrame.read(buf, size);
-  const uint8_t* buf = EthernetFrame.data();
-  if (static_cast<size_t>(size) < EthernetFrame.minFrameLen()) {
+  // size = WiFiFrame.read(buf, size);
+  const uint8_t* buf = WiFiFrame.data();
+  if (static_cast<size_t>(size) <WiFiFrame.minFrameLen()) {
     printf("%d: SHORT Frame[%d]: ", frameCount, size);
     for (int i = 0; i < size; ++i) {
       printf(" %02x", buf[i]);
