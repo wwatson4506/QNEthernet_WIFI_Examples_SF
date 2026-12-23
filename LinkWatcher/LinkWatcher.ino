@@ -45,7 +45,7 @@ void setup() {
 /*
       // We can use driver capabilities to determine what to print
       const DriverCapabilities& dc = WiFi.driverCapabilities();
-      LinkInfo li = Ethernet.linkInfo();
+      LinkInfo li = WiFi.linkInfo();
       if (dc.isLinkSpeedDetectable) {
         printf(", %d Mbps", li.speed);
       }
