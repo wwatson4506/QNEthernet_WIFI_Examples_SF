@@ -1,11 +1,11 @@
 /*
   Link Status
-  This sketch prints the ethernet link status. When the
-  ethernet cable is connected the link status should go to "ON".
+  This sketch prints the WiFi link status. When the
+  WiFi cable is connected the link status should go to "ON".
   NOTE: Only WizNet W5200 and W5500 are capable of reporting
   the link status. W5100 will report "Unknown".
   Hardware:
-   - Ethernet shield or equivalent board/shield with WizNet 5200/5500
+   - WiFi shield or equivalent board/shield with WizNet 5200/5500
   Written by Cristian Maglie
   This example is public domain.
 */
@@ -52,22 +52,22 @@ void setup() {
 /*
 
   uint8_t mac[6];
-  Ethernet.macAddress(mac);  // This is informative; it retrieves, not sets
+  WiFi.macAddress(mac);  // This is informative; it retrieves, not sets
   printf("MAC = %02x:%02x:%02x:%02x:%02x:%02x\r\n",
          mac[0], mac[1], mac[2], mac[3], mac[4], mac[5]);
   printf("Waiting for local IP...\r\n");
-  if (!Ethernet.waitForLocalIP(kDHCPTimeout)) {
+  if (!WiFi.waitForLocalIP(kDHCPTimeout)) {
     printf("Failed to get IP address from DHCP\r\n");
     return;
   }
 
-  IPAddress ip = Ethernet.localIP();
+  IPAddress ip = WiFi.localIP();
   printf("    Local IP    = %u.%u.%u.%u\r\n", ip[0], ip[1], ip[2], ip[3]);
-  ip = Ethernet.subnetMask();
+  ip = WiFi.subnetMask();
   printf("    Subnet mask = %u.%u.%u.%u\r\n", ip[0], ip[1], ip[2], ip[3]);
-  ip = Ethernet.gatewayIP();
+  ip = WiFi.gatewayIP();
   printf("    Gateway     = %u.%u.%u.%u\r\n", ip[0], ip[1], ip[2], ip[3]);
-  ip = Ethernet.dnsServerIP();
+  ip = WiFi.dnsServerIP();
   printf("    DNS         = %u.%u.%u.%u\r\n", ip[0], ip[1], ip[2], ip[3]);
 */
 }
