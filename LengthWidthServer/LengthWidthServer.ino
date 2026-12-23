@@ -111,7 +111,7 @@ void setup() {
   }
   // Unlike the Arduino API (which you can still use), QNEthernet uses
   // the Teensy's internal MAC address by default, so we can retrieve
-  // it here. WIFI requires starting Ethernet first before retrieving
+  // it here. WIFI requires starting WiFi first before retrieving
   // the MAC address.
   uint8_t mac[6];
   WiFi.macAddress(mac);  // This is informative; it retrieves, not sets
