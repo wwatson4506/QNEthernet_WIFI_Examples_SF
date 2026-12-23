@@ -42,7 +42,6 @@ namespace {  // Internal linkage section
 
 // UDP port.
 WiFiUDP udp;
-//EthernetUDP udp;
 
 }  // namespace
 
@@ -66,15 +65,9 @@ void setup() {
   printf("Starting...\r\n");
 
   WiFi.onLinkState([](bool state) {
-    printf("[Ethernet] Link %s\r\n", state ? "ON" : "OFF");
+    printf("[WiFi] Link %s\r\n", state ? "ON" : "OFF");
   });
-/*
-  printf("Starting Ethernet with DHCP...\r\n");
-  if (!Ethernet.begin()) {
-    printf("Failed to start Ethernet\r\n");
-    return;
-  }
-*/
+
   printf("Starting WiFi with DHCP...\r\n");
   printf("Please Wait...\n");
   if (!WiFi.begin(WIFI_SSID, WIFI_PASSPHRASE)) {
